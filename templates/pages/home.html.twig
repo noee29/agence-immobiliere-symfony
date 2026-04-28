@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ImmoLille{% endblock %}
+
+{% block body %}
+
+    <div class="container">
+        {# Affichage du message de succès après connexion #}
+        {% if app.session.flashBag.has('success') %}
+            <div class="alert alert-success mt-3">
+                {{ app.session.flashBag.get('success')[0] }}
+            </div>
+        {% endif %}
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 text-center">
+                <h1 class="display-4 mb-4"><strong>Agence Immobilière Lille</strong></h1>
+                <p class="lead">
+                    ImmoLille – Votre expert immobilier à Lille 🏡 <br>
+                    Spécialistes de l’achat, la vente et la location à Lille, nous vous accompagnons avec expertise et réactivité. Profitez de notre connaissance du marché et de notre réseau pour concrétiser vos projets en toute sérénité. <br>
+                    <strong>📍 Rendez-nous visite ou contactez-nous au 0614287436 !</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <h2>Les biens récemment ajoutés</h2>
+        {% if biens|length > 0 %}
+            <div class="row">
+                {% for bien in biens %}
+                    <div class="col-3 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <a href="{{ path('biens.show', {id: bien.id, slug: bien.slug|trim}) }}">{{ bien.titre }}</a>
+                                </h5>
+                                <div class="card-text">
+                                    <p>{{ bien.ville }} ({{ bien.codePostal }})</p>
+                                </div>
+                                <div class="text-primary" style="font-weight: bold;">
+                                    {{ bien.prix | number_format(0, '', ' ') }} €
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Aucun bien récemment ajouté.</p>
+        {% endif %}
+    </div>
+{% endblock %}

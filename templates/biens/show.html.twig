@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ bien.titre }}{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Affichage de l'image du bien -->
+                <img src="{{ asset('uploads/biens/' ~ bien.slug ~ '.jpg') }}" class="card-img-top" alt="{{ bien.titre }}" style="height: 400px; object-fit: cover; width: 100%;" onerror="this.src='https://via.placeholder.com/600x400';">
+            </div>
+            <div class="col-md-4">
+                <!-- Informations principales du bien : titre, surface, ville, prix -->
+                <h1>{{ bien.titre }}</h1>
+                <h2>{{ bien.surface }} m²</h2>
+                <p>{{ bien.ville }} ({{ bien.codePostal }})</p>
+
+                <div class="text-primary" style="font-weight: bold;">
+                    {{ bien.prix | number_format(0, '', ' ') }} €
+                </div>
+                <!-- Lien pour contacter l'agence avec le sujet pré-rempli -->
+                <a href="{{ path('contact', {'sujet': bien.titre}) }}" class="btn btn-primary mt-2">Contacter ImmoLille</a>
+
+                {# Bouton Favori avec gestion de l'état  #}
+                {% if app.user %}
+                    <form method="post" action="{{ path('biens.favori', {'id': bien.id}) }}" class="mt-2">
+                        {% set isFavori = bien.favoris|filter(f => f.utilisateur.id == app.user.id)|length > 0 %}
+                        <button type="submit" class="btn {{ isFavori ? 'btn-danger' : 'btn-outline-danger' }}">
+                            <i class="fas fa-heart"></i>
+                            {{ isFavori ? 'Retirer des favoris' : 'Ajouter en favori' }}
+                        </button>
+                    </form>
+                {% else %}
+                    <!-- Message pour inviter l'utilisateur non connecté à se connecter -->
+                    <p class="mt-2"><a href="{{ path('login') }}">Connectez-vous</a> pour ajouter ce bien en favori.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Description détaillée du bien -->
+        <b>{{ bien.description }}</b>
+
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Tableau des caractéristiques du bien -->
+                <h2>Caractéristiques du bien</h2>
+                <table class="table table-striped">
+                    <tr>
+                        <td>Surface</td>
+                        <td>{{ bien.surface }} m²</td>
+                    </tr>
+                    <tr>
+                        <td>Nombre de pièces</td>
+                        <td>{{ bien.nombrePieces }}</td>
+                    </tr>
+                    <tr>
+                        <td>Adresse</td>
+                        <td>{{ bien.adresse }}, {{ bien.codePostal }} {{ bien.ville }}</td>
+                    </tr>
+                    <tr>
+                        <td>Publié le</td>
+                        <td>{{ bien.datePublication|date('d/m/Y') }}</td>
+                    </tr>
+                    <tr>
+                        <td>Statut</td>
+                        <td>{% if bien.vendu %}Vendu{% else %}Disponible{% endif %}</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-4">
+                <!-- Section pour d'autres informations ou spécialités du bien -->
+                <h2>Spécialités du bien</h2>
+            </div>
+        </div>
+    </div>
+{% endblock %}

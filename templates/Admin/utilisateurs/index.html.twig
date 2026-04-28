@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Gestion des utilisateurs</h1>
+
+        <!-- Affichage des messages de succès -->
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+        <!-- Affichage des messages d'erreur -->
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Prénom</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for utilisateur in utilisateurs %}
+                <!-- Boucle pour afficher les utilisateurs -->
+                <tr>
+                    <td>{{ utilisateur.prenom }}</td>
+                    <td>{{ utilisateur.nom }}</td>
+                    <td>{{ utilisateur.email }}</td>
+                    <td>{{ utilisateur.role == 1 ? 'Administrateur' : 'Utilisateur' }}</td>
+                    <td>
+                        <!-- Bouton pour modifier un utilisateur -->
+                        <a href="{{ path('admin_utilisateurs_modifier', {'id': utilisateur.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                        <!-- Formulaire pour supprimer un utilisateur avec confirmation -->
+                        <form method="post" action="{{ path('admin_utilisateurs_supprimer', {'id': utilisateur.id}) }}" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ utilisateur.id) }}">
+                            <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <!-- Message affiché si aucun utilisateur n'est trouvé -->
+                <tr>
+                    <td colspan="5">Aucun utilisateur trouvé.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

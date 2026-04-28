@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des biens{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+
+        <h1>Gestion des biens</h1>
+
+        <!-- Lien pour ajouter un nouveau bien -->
+        <a href="{{ path('admin_ajouter_biens') }}" class="btn btn-primary mb-3">Ajouter un bien</a>
+
+        <!-- Affichage des messages de succès ou d'erreur -->
+        {% if app.session.flashBag.has('success') %}
+            <div class="alert alert-success">
+                {{ app.session.flashBag.get('success')[0] }}
+            </div>
+        {% endif %}
+
+        {% if app.session.flashBag.has('error') %}
+            <div class="alert alert-danger">
+                {{ app.session.flashBag.get('error')[0] }}
+            </div>
+        {% endif %}
+
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Prix</th>
+                <th>Ville</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for bien in biens %}
+                <!-- Boucle pour afficher les biens disponibles -->
+                <tr>
+                    <td>{{ bien.titre }}</td>
+                    <td>{{ bien.prix|number_format(0, '', ' ') }} €</td>
+                    <td>{{ bien.ville }}</td>
+                    <td>
+                        <!-- Bouton pour modifier un bien -->
+                        <a href="{{ path('admin_modifier_biens', {'id': bien.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                        <!-- Formulaire pour supprimer un bien avec confirmation -->
+                        <form method="post" action="{{ path('admin_supprimer_biens', {'id': bien.id}) }}" style="display:inline;" onsubmit="return confirm('Voulez-vous vraiment supprimer ce bien ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ bien.id) }}">
+                            <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <!-- Message affiché si aucun bien n'est trouvé -->
+                <tr>
+                    <td colspan="4">Aucun bien trouvé.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

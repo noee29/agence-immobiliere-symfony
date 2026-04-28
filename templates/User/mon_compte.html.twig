@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte - ImmoLille{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Mon compte</h1>
+
+        <!-- Messages de succès -->
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+
+        <!-- Informations personnelles -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h2>Mes informations</h2>
+            </div>
+            <div class="card-body">
+                <p><strong>Prénom :</strong> {{ user.prenom }}</p>
+                <p><strong>Nom :</strong> {{ user.nom }}</p>
+                <p><strong>Email :</strong> {{ user.email }}</p>
+                <p><strong>Rôle :</strong> {{ user.role == 1 ? 'Administrateur' : 'Utilisateur' }}</p>
+            </div>
+        </div>
+
+        <!-- Liste des favoris -->
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h2>Mes favoris</h2>
+            </div>
+            <div class="card-body">
+                {% if favoris|length > 0 %}
+                    <div class="row">
+                        {% for favori in favoris %}
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    <img src="{{ asset('uploads/biens/' ~ favori.bien.slug ~ '.jpg') }}" class="card-img-top" alt="{{ favori.bien.titre }}" style="height: 150px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/150';">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <a href="{{ path('biens.show', {'id': favori.bien.id, 'slug': favori.bien.slug}) }}">{{ favori.bien.titre }}</a>
+                                        </h5>
+                                        <form method="post" action="{{ path('mon_compte_supprimer_favori', {'id': favori.id}) }}" onsubmit="return confirm('Voulez-vous vraiment retirer ce bien de vos favoris ?');">
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i> Retirer
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>Vous n'avez aucun bien en favori pour le moment. <a href="{{ path('biens') }}">Parcourez nos biens</a> pour en ajouter !</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

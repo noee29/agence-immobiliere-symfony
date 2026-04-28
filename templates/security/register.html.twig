@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <!-- Section principale contenant le formulaire d'inscription -->
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white text-center">
+                        <h2>Inscription</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Début du formulaire d'inscription -->
+                        <form method="post" action="{{ path('register') }}">
+                            <div class="mb-3">
+                                <label for="prenom" class="form-label">Prénom</label>
+                                <input type="text" class="form-control" id="prenom" name="prenom" placeholder="Entrez votre prénom" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="nom" class="form-label">Nom</label>
+                                <input type="text" class="form-control" id="nom" name="nom" placeholder="Entrez votre nom" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Adresse email</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Entrez votre email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Mot de passe</label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Choisissez un mot de passe" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success">S'inscrire</button>
+                            </div>
+                        </form>
+                        <!-- Lien pour rediriger vers la page de connexion si l'utilisateur a déjà un compte -->
+                        <p class="text-center mt-3">
+                            Déjà un compte ? <a href="{{ path('login') }}">Connectez-vous ici</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
